@@ -72,12 +72,14 @@ This lab practises that full loop:
 
 ## 4\. Repository Contents
 
-|File / Folder|Description|
-|-|-|
-|`README.md`|Project documentation (this file)|
-|`health\_check.sh`|Monitoring script (Bash + Python/boto3), run by cron every 2 minutes|
-|`server\_health.log`|Real log of 645 automated checks, alerts and recovery times|
-|`screenshots/`|Evidence screenshots for setup, each incident, Jira tickets and cleanup|
+
+| File / Folder | Description |
+| :--- | :--- |
+| [`README.md`](README.md) | Project documentation (this file) |
+| [`health_check.sh`](health_check.sh) | Monitoring script (Bash + Python/boto3), run by cron every 2 minutes |
+| [`server_health.log`](server_health.log) | Real log of 645 automated checks, alerts and recovery times |
+| [`screenshots/`](screenshots/) | Evidence screenshots for setup, each incident, Jira tickets and cleanup |
+
 
 \---
 
