@@ -39,23 +39,29 @@ This lab practises that full loop:
 
 ## 2. Architecture
 
+## 2. Architecture
+
+```mermaid
+flowchart LR
+    B[Browser<br/>HTTP 80] --> NACL[Network ACL<br/>stateless, subnet-level]
+    NACL --> SG[Security Group<br/>stateful, instance-level]
+    SG --> EC2[EC2 Ubuntu 24.04<br/>+ Apache2]
+
+    subgraph AWS ["AWS (ap-south-1, Mumbai)"]
+        NACL
+        SG
+        EC2 -->|cron: every 2 min| HC[health_check.sh]
+        HC --> LOG[(server_health.log)]
+        HC -->|Apache down or disk ≥ 80%| PY[Python boto3<br/>IAM Role: sns:Publish only]
+        PY --> SNS[SNS Topic<br/>ISM-Server-Alerts]
+        CW[CloudWatch Alarms<br/>High-CPU & Status-Check]
+    end
+
+    SNS --> EMAIL[Email Alert]
 ```
-                    ┌────────────────────────── AWS (ap-south-1, Mumbai) ──────────────────────────┐
-                    │                                                                              │
- Browser ──HTTP 80──┼─► Network ACL ──► Security Group ──► EC2 Ubuntu 24.04 + Apache2               │
-                    │   (stateless,     (stateful,              │                                  │
-                    │    subnet-level)   instance-level)        │ cron: every 2 minutes            │
-                    │                                           ▼                                  │
-                    │                                   health_check.sh ──► server_health.log      │
-                    │                                           │                                  │
-                    │                    Apache down or disk ≥ 80%                                 │
-                    │                                           ▼                                  │
-                    │              Python (boto3) ──► SNS topic "ISM-Server-Alerts" ──► Email      │
-                    │              (EC2 IAM role: sns:Publish on that one topic only)              │
-                    │                                                                              │
-                    │   CloudWatch alarms: ISM-High-CPU-Alarm, ISM-Status-Check-Failed             │
-                    └──────────────────────────────────────────────────────────────────────────────┘
-```
+
+**Troubleshooting order used in the lab** (outside in, or inside out): Apache service on the OS → Security Group → Network ACL.
+
 
 **Troubleshooting order used in the lab** (outside in, or inside out): Apache service on the OS → Security Group → Network ACL.
 
