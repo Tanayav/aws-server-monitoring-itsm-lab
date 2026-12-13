@@ -37,7 +37,7 @@ This lab practises that full loop:
 * Recorded the work in **Jira Service Management** as incident tickets, a **Problem record** and a **Change request**.
 * Upgraded the instance from `t3.micro` to `t3.small` as a documented change.
 
-## 2. Architecture
+
 
 ## 2. Architecture
 
